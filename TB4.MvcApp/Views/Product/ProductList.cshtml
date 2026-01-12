@@ -1,0 +1,75 @@
+﻿@model ProductListResponseModel
+
+@{
+    ViewData["Title"] = "Product List";
+}
+
+<h2>Product List</h2>
+
+@if (!Model.IsSuccess)
+{
+    <div class="alert alert-danger">
+        <strong>Error:</strong> @Model.Message
+    </div>
+}
+else
+{
+    <div class="alert alert-success">
+        @Model.Message
+    </div>
+
+    @if (Model.Data != null && Model.Data.Any())
+    {
+        <table class="table table-bordered table-striped mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Product Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Is Deleted</th>
+                    <th>Created Date</th>
+                    <th>Modified Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int index = 1;
+                }
+                @foreach (var item in Model.Data)
+                {
+                    <tr>
+                        <td>@index</td>
+                        <td>@item.ProductName</td>
+                        <td>@item.Price.ToString("N2")</td>
+                        <td>@item.Quantity</td>
+                        <td>
+                            @if (item.IsDelete)
+                            {
+                                <span class="badge bg-danger">Yes</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">No</span>
+                            }
+                        </td>
+                        <td>@item.CreatedDateTime.ToString("g")</td>
+                        <td>
+                            @(item.ModifiedDateTime.HasValue
+                                            ? item.ModifiedDateTime.Value.ToString("g")
+                                            : "-")
+                        </td>
+                    </tr>
+
+                    index++;
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-warning mt-3">
+            No products found.
+        </div>
+    }
+}

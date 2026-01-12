@@ -1,0 +1,44 @@
+﻿@model BlogResponseModel
+@{
+    ViewData["Title"] = "Home Page";
+    // var comments = ViewData["Comments"] as List<CommentResponseModel>;
+    // var comments = (List<CommentResponseModel>)ViewBag.Comments;
+
+    List<CommentResponseModel> comments = ViewBag.Comments;
+    // var comments = (List<CommentResponseModel>)TempData["Comments"];
+
+    string lastUpdated = TempData["LastUpdated"].ToString();
+
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome, @Model.Author</h1>
+
+    <h2>@Model.Title</h2>
+    <p>@Model.Content</p>
+
+    <hr />
+
+    <h3>Comments (@ViewBag.CommentCount)</h3>
+    <span>Last Updated: @lastUpdated</span>
+
+    @if (comments != null && comments.Any())
+    {
+        <ul class="list-group">
+            @foreach (var comment in comments)
+            {
+                <li class="list-group-item">
+                    <strong>@comment.UserName</strong>
+                    <small class="text-muted">
+                        (@comment.PostedAt.ToString("g"))
+                    </small>
+                    <p class="mb-0">@comment.CommentText</p>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p>No comments yet.</p>
+    }
+</div>

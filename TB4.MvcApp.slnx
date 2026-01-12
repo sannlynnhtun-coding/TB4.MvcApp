@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TB4.MvcApp.Database/TB4.MvcApp.Database.csproj" />
+  <Project Path="TB4.MvcApp/TB4.MvcApp.csproj" />
+</Solution>
